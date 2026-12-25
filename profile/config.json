@@ -1,0 +1,66 @@
+{
+  "username": "sadamulhaq",
+  "name": "SADAM",
+  "role": "Builds internal tools and self-hosted systems",
+  "location": "",
+  "tagline": "Business problems first. Code and automation second.",
+  "photo": "avatar.jpg",
+  "photoZoom": 1,
+  "about": [
+    { "text": "building Lantern, a self-hosted control centre for deployments", "date": "today" },
+    { "text": "building Ledger, a CRM and deal tracker for acquisition teams", "date": "this week" },
+    { "text": "exploring row-level security in PocketBase and Supabase", "date": "this month" },
+    { "text": "published Flowline, Echo, Beacon and Scribe on GitHub", "date": "Oct 2026" },
+    { "text": "init: IT support, then systems integration, then sales workflows", "date": "earlier" }
+  ],
+  "stack": [
+    "Go", "Svelte", "Python", "PostgreSQL", "Supabase", "PocketBase", "Linux", "Git",
+    "n8n", "Google Drive", "ServiceNow", "Oracle", "Slack", "WSL", "SSH", "Hermes Agent"
+  ],
+  "projects": [
+    {
+      "name": "Flowline",
+      "url": "https://github.com/sadamulhaq/Flowline",
+      "text": "Workflow automation that connects apps and runs the repetitive work on your own server.",
+      "language": "JavaScript",
+      "tags": ["automation", "self-hosted", "docker"]
+    },
+    {
+      "name": "Echo",
+      "url": "https://github.com/sadamulhaq/Echo",
+      "text": "AI customer support that answers questions and hands over to a person when needed.",
+      "language": "Python",
+      "tags": ["ai-agents", "chatbot", "vue"]
+    },
+    {
+      "name": "Beacon",
+      "url": "https://github.com/sadamulhaq/Beacon",
+      "text": "Lead inbox that collects leads from many sources, removes duplicates and sets priorities.",
+      "language": "PHP",
+      "tags": ["laravel", "leads", "self-hosted"]
+    },
+    {
+      "name": "Scribe",
+      "url": "https://github.com/sadamulhaq/Scribe",
+      "text": "Private meeting assistant that turns recordings into structured notes, on your computer.",
+      "language": "Python",
+      "tags": ["local-ai", "transcription", "notes"]
+    }
+  ],
+  "links": {
+    "instagram": "",
+    "github": "https://github.com/sadamulhaq",
+    "linkedin": "",
+    "email": ""
+  },
+  "colours": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
