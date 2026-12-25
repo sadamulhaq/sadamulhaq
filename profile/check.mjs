@@ -42,5 +42,6 @@ const readme = await read('../README.md');
 const used = [...readme.matchAll(/profile\/cards\/([\w-]+\.svg)/g)].map(m => m[1]);
 assert.deepEqual([...used].sort(), [...files].sort(), 'README.md and profile/cards/ do not match');
 for (const [img] of readme.matchAll(/<img[^>]*>/g)) assert.match(img, /alt="[^"]+"/, 'an image has no alt text');
+assert.doesNotMatch(readme, /max-width[^"]*prefers-color-scheme: /, 'GitHub would show phone cards on computers, see picture() in render.mjs');
 
 console.log(`All good: ${files.length} valid SVGs, and README.md uses every one.`);

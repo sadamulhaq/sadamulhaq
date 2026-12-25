@@ -44,13 +44,19 @@ const user = await graphql(`query($login: String!) {
   }
 }`, { login: username });
 
+// The old "Weekend log" job made automatic commits that only touch this file. They are not counted as commits.
+const LOG = '.github/weekend-log.md';
 const repos = [];
 for (let after = null, more = true; more;) {
   const { repositories: page } = await graphql(`query($login: String!, $after: String) {
     user(login: $login) {
       repositories(first: 100, after: $after, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
         pageInfo { hasNextPage endCursor }
-        nodes { stargazerCount languages(first: 50) { edges { size node { name color } } } }
+        nodes {
+          stargazerCount
+          languages(first: 50) { edges { size node { name color } } }
+          defaultBranchRef { target { ... on Commit { history(path: "${LOG}") { totalCount } } } }
+        }
       }
     }
   }`, { login: username, after });
@@ -74,7 +80,8 @@ for (const { size, node } of repos.flatMap(r => r.languages.edges)) {
 const level = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
 
 const result = {
-  commits: Object.values(years).reduce((sum, y) => sum + y.totalCommitContributions, 0),
+  commits: Object.values(years).reduce((sum, y) => sum + y.totalCommitContributions, 0)
+    - repos.reduce((sum, r) => sum + (r.defaultBranchRef?.target.history.totalCount ?? 0), 0),
   prs: user.pullRequests.totalCount,
   issues: user.issues.totalCount,
   stars: repos.reduce((sum, r) => sum + r.stargazerCount, 0),

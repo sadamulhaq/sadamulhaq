@@ -1,4 +1,5 @@
-// Shows README.md in light and dark, as wide as GitHub shows it. Run "npm run preview" and open the link.
+// Shows README.md in light and dark, as wide as GitHub shows it on a computer and on a phone.
+// Run "npm run preview" and open the link.
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 
@@ -6,8 +7,11 @@ const port = 4173;
 const read = path => readFile(new URL(path, import.meta.url), 'utf8');
 
 async function page() {
-  const readme = (await read('../README.md')).replace(/<source[^>]*>/g, '');
-  const panel = (mode, html) => `<section class="${mode}"><h2>${mode}</h2><article>${html}</article></section>`;
+  const readme = await read('../README.md');
+  const computer = readme.replace(/<source[^>]*>/g, '');
+  // The light phone card and its width are in the <source> line that only asks for a small screen.
+  const phone = readme.replace(/<source media="\(max-width: \d+px\)" (srcset="[^"]+" width="[^"]+")>.*?<img src="[^"]+" width="[^"]+"/g, (_, card) => `<img ${card.replace('srcset', 'src')}`).replace(/<source[^>]*>/g, '');
+  const both = mode => [computer, phone].map((html, i) => `<section class="${mode} ${i ? 'phone' : ''}"><h2>${mode}, ${i ? 'phone' : 'computer'}</h2><article>${html.replaceAll('-light.svg', `-${mode}.svg`)}</article></section>`).join('');
   return `<!doctype html><html lang="en"><meta charset="utf-8"><title>Profile preview</title><style>
 body{margin:0;display:flex;flex-wrap:wrap;font:16px/1.5 system-ui,sans-serif}
 section{flex:1 1 896px;box-sizing:border-box;padding:24px 24px 48px}
@@ -15,8 +19,10 @@ section{flex:1 1 896px;box-sizing:border-box;padding:24px 24px 48px}
 .dark{background:#0d1117;color:#f0f6fc}
 h2{max-width:846px;margin:0 auto 12px;font-size:16px;text-transform:capitalize}
 article{max-width:846px;margin:auto}
+.phone{flex-basis:356px}
+.phone h2,.phone article{max-width:308px}
 img{max-width:100%}
-</style>${panel('light', readme)}${panel('dark', readme.replaceAll('-light.svg', '-dark.svg'))}</html>`;
+</style>${both('light')}${both('dark')}</html>`;
 }
 
 createServer(async (req, res) => {
